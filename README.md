@@ -1,5 +1,5 @@
-# Learning App no GitHub Pages
+# Curso OpenAI
 
-Página de entrada pública para a Learning App privada do Curso OpenAI. Este repositório contém somente os arquivos estáticos da entrada. As aulas, os rascunhos, as avaliações e os dados de acompanhamento permanecem nos repositórios privados do curso. O botão de acesso abre o ambiente privado, onde ocorre a autenticação.
+[Abra a Learning App](https://gabrielspina.github.io/Curso_OpenAI/) no GitHub Pages. A interface é publicada aqui. Os dados são carregados diretamente da API do GitHub após o login com token de sessão.
 
-A entrada aceita o parâmetro `?aula=N` e a âncora opcional do tópico para preservar links diretos, por exemplo `?aula=29#estrategias`.
+Use um token fine-grained com **Contents: Read and write** limitado a `Curso_OpenAI_dados` e `following-app-dados`. O Professor usa o [protocolo do curso](https://github.com/GabrielSpina/Curso_OpenAI_dados/blob/main/AGENTS.md) para publicar aulas e registrar avaliações. Siga `?aula=N` para abrir uma aula diretamente.

@@ -1,28 +1,45 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-host="github-pages">
 <head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; img-src 'self' https: data:; base-uri 'none'; form-action 'none'">
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#006555">
   <title>Curso OpenAI</title>
-  <link rel="icon" href="./icon-192.png" type="image/png">
+  <link rel="icon" type="image/png" href="./icon-192.png">
   <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./reader.css">
-  <script type="module" src="./entry.js"></script>
+  <script type="module" src="./reader.js"></script>
 </head>
 <body>
   <header>
     <a class="brand" href="./"><img src="./icon-192.png" width="32" height="32" alt="">Curso OpenAI</a>
     <nav aria-label="Aplicativos">
       <a href="https://gabrielspina.github.io/following-app/">Following</a>
+      <button id="theme" type="button">Alternar tema</button>
+      <button id="disconnect" type="button" hidden>Sair</button>
     </nav>
   </header>
-  <main class="layout">
-    <section>
-      <h1>Estudar</h1>
-      <p>Abra suas aulas e retome o estudo no ambiente privado do curso.</p>
-      <a id="open-course" class="resume" href="https://curso-openai-learning.gabriel-spina326464.chatgpt.site/">Abrir Learning App</a>
-    </section>
-  </main>
+  <div class="layout">
+    <aside id="outline" hidden>
+      <details id="topics" open>
+        <summary>Tópicos da aula</summary>
+        <nav id="index" aria-label="Índice"></nav>
+      </details>
+    </aside>
+    <main>
+      <p id="status" role="status"></p>
+      <form id="connect" hidden>
+        <h1>Conectar ao GitHub</h1>
+        <p>Use um token fine-grained com <strong>Contents: Read and write</strong> apenas para <code>Curso_OpenAI_dados</code> e <code>following-app-dados</code>. O token fica nesta sessão do navegador.</p>
+        <p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Criar token no GitHub</a></p>
+        <label for="github-token">Token do GitHub</label>
+        <input id="github-token" type="password" autocomplete="off" required>
+        <button type="submit">Entrar</button>
+      </form>
+      <div id="screen"></div>
+    </main>
+  </div>
 </body>
 </html>
