@@ -32,10 +32,11 @@
       <p id="status" role="status"></p>
       <form id="connect" hidden>
         <h1>Conectar ao GitHub</h1>
-        <p>Use um token fine-grained com <strong>Contents: Read and write</strong> apenas para <code>Curso_OpenAI_dados</code> e <code>following-app-dados</code>. O token fica nesta sessão do navegador.</p>
+        <p>Use um token fine-grained com <strong>Contents: Read and write</strong> apenas para <code>Curso_OpenAI_dados</code> e <code>following-app-dados</code>.</p>
         <p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Criar token no GitHub</a></p>
         <label for="github-token">Token do GitHub</label>
         <input id="github-token" type="password" autocomplete="off" required>
+        <p><label><input id="remember-login" type="checkbox"> Lembrar neste navegador</label></p>
         <button type="submit">Entrar</button>
       </form>
       <div id="screen"></div>

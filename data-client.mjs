@@ -3,6 +3,7 @@ import { store } from "./storage.mjs";
 
 const pages = typeof document !== "undefined" && document.documentElement.dataset.host === "github-pages";
 const sessionKey = "curso-openai.github-session";
+const rememberedKey = "curso-openai.github-remembered";
 const courseRepo = "GabrielSpina/Curso_OpenAI_dados";
 const followingRepo = "GabrielSpina/following-app-dados";
 let connection;
@@ -52,12 +53,19 @@ export function createClient() {
   };
 }
 
-function session(token) {
+function storedToken(storageName, key) {
   try {
-    if (token === undefined) return sessionStorage.getItem(sessionKey);
-    if (token) sessionStorage.setItem(sessionKey, token);
-    else sessionStorage.removeItem(sessionKey);
+    return globalThis[storageName].getItem(key);
   } catch { return null; }
+}
+
+function saveToken(storageName, key, token) {
+  try {
+    const storage = globalThis[storageName];
+    if (token) storage.setItem(key, token);
+    else storage.removeItem(key);
+    return true;
+  } catch { return false; }
 }
 
 export async function withConnection(start, status) {
@@ -67,29 +75,38 @@ export async function withConnection(start, status) {
   }
   const form = document.querySelector("#connect");
   const input = document.querySelector("#github-token");
+  const remember = document.querySelector("#remember-login");
   const connect = form.querySelector("button");
   const disconnect = document.querySelector("#disconnect");
 
-  async function open(token) {
+  async function open(token, rememberLogin) {
     status.textContent = "Conectando ao GitHub…";
     const candidate = browserConnection(token);
     try { await candidate.check(); }
     catch (error) {
-      session("");
+      if (error.status === 401) {
+        saveToken("sessionStorage", sessionKey, "");
+        saveToken("localStorage", rememberedKey, "");
+      }
       form.hidden = false;
       status.textContent = error.message;
       return;
     }
     connection = candidate;
-    session(token);
+    saveToken("sessionStorage", sessionKey, token);
+    const remembered = saveToken("localStorage", rememberedKey, rememberLogin ? token : "");
     form.hidden = true;
     disconnect.hidden = false;
     status.textContent = "";
     try { await start(); } catch (error) { status.textContent = error.message; }
+    if (rememberLogin && !remembered && !status.textContent) {
+      status.textContent = "O navegador bloqueou o armazenamento. O login vale para esta sessão.";
+    }
   }
 
   disconnect.addEventListener("click", () => {
-    session("");
+    saveToken("sessionStorage", sessionKey, "");
+    saveToken("localStorage", rememberedKey, "");
     location.reload();
   });
   form.addEventListener("submit", async event => {
@@ -98,9 +115,10 @@ export async function withConnection(start, status) {
     if (!token || connect.disabled) return;
     input.value = "";
     connect.disabled = true;
-    try { await open(token); } finally { connect.disabled = false; }
+    try { await open(token, remember.checked); } finally { connect.disabled = false; }
   });
-  const token = session();
-  if (token) await open(token);
+  const remembered = storedToken("localStorage", rememberedKey);
+  const token = storedToken("sessionStorage", sessionKey) || remembered;
+  if (token) await open(token, token === remembered);
   else form.hidden = false;
 }
