@@ -257,7 +257,10 @@ async function reader(number) {
     highlight(topic.id);
   }
   if (!location.hash && resume?.lesson === number) link(screen, "Retomar tópico marcado", `#${resume.topicId}`);
-  addEventListener("hashchange", navigate);
+  addEventListener("hashchange", () => {
+    navigate();
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  });
   navigate();
 }
 
